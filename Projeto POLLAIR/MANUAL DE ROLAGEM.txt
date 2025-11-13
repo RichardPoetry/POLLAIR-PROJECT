@@ -1,0 +1,105 @@
+ Descrição
+
+O AirCheck é um sistema desenvolvido para monitoramento e exibição de dados sobre a qualidade do ar.
+
+O projeto possui dois módulos principais:
+
+Backend (Java + Spring Boot)**: responsável pelas regras de negócio e disponibilização da API REST.
+-Frontend (FluttER): responsável pela interface visual e consumo dos dados via API.
+
+---
+
+   1. PRÉ-REQUISITOS
+
+ Para o backend (manual ou Docker):**
+
+- Java 21+
+- Maven 3.8+
+- Docker (opcional, para subir o container)
+- Git (opcional)
+
+ Para o frontend:
+
+- Flutter SDK 3.19+
+- Android Studio (para execução mobile)
+- Chrome (para execução web)
+
+---
+
+   2. EXECUÇÃO DO BACKEND
+
+O backend pode ser executado de **duas formas**:
+
+1️⃣ Via Maven (diretamente no host)
+
+2️⃣ Via Docker (container local)
+
+---
+
+     OPÇÃO 1 - Rodar direto com Maven
+
+1️⃣ Acesse a pasta do backend:
+
+```
+cd backend
+
+```
+
+2️⃣ Instale as dependências:
+
+```
+./mvnw clean install
+
+```
+
+(ou `mvn clean install`)
+
+3️⃣ Execute o servidor:
+
+```
+./mvnw spring-boot:run
+
+```
+
+4️⃣ Após a inicialização, o backend estará disponível em:
+
+```
+http://localhost:8080
+
+```
+
+---
+
+### 🐳 OPÇÃO 2 - Rodar via Docker
+
+1️⃣ Certifique-se de que o Docker está em execução.
+
+2️⃣ Acesse a pasta do backend:
+
+```
+cd backend
+
+```
+
+3️⃣ Construa a imagem Docker:
+
+```
+docker build -t aircheck-backend .
+
+```
+
+4️⃣ Suba o container:
+
+
+docker run -d -p 8080:8080 --name aircheck-backend aircheck-backend
+
+
+5️⃣ Verifique se o backend está ativo acessando:
+
+
+http://localhost:8080
+
+
+6️⃣ Para parar o container:
+
+docker stop aircheck-backend
